@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+        .noto-kufi-arabic-uniquifier {
+            font-family: sans-serif;
+            font-weight: 100;
+        }
+        :root{
+            --clr1:#ffff;
+            --clr11:#ebeef47b;
+            --clr2:#0f9db3;
+            --clr22:#0f9db385;
+            --clr3:#d86800;
+            --clr33:#d8200084;
+            --clr44:#0046129b;
+        }
+        body{
+            margin: 0px;
+            min-height: 100vh;
+            height: fit-content;
+        }
+        *{
+            box-sizing: border-box;
+        }
+        nav{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom:solid 1px   rgba(38, 34, 34, 0.362);
+            min-width: 100%;
+            select{
+                padding: 10px;
+                font-size: 110%;
+                border-radius:10px ;
+                background-color: var(--clr1);
+                color: var(--clr2);
+                width: 400px;
+            }
+        }
+        h6{
+            margin: 0px;
+            padding: 0px;
+        }
+        .body{
+            min-height: fit-content;
+            height: fit-content;
+            display: flex;
+            position: relative;
+            .main{
+                flex-grow: 1;
+                .section{
+                    border: solid rgba(128, 128, 128, 0.171) 1px;
+                    margin: 10px;
+                    min-height: 250px;
+                    box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.316);
+                    border-radius: 5px;
+                    transition: .4s;
+                    padding: 10px;
+                }
+                .section:hover{
+                    translate: 0px -5px;
+                    box-shadow: 0px 0px 20px rgba(35, 35, 36, 0.202);
+                }
+                .data1{
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    .card1{
+                        background-color: var(--clr11);
+                        border-radius:10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-direction: column;
+                        align-items: center;
+                    }
+                }
+                .data2{
+                    min-height: fit-content;
+                    .card2{
+                        background-color: var(--clr11);
+                        border-radius:10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-direction: column;
+                        padding: 10px;
+                        height: 100%;
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+<body class="noto-kufi-arabic-uniquifier ">
+    <nav>
+    <div>
+        <h1 style="margin: 0px; padding: 0px;">
+            Today's Weather
+            <span style="color: var(--clr2);" class="material-symbols-outlined">
+                weather_hail
+            </span>
+        </h1>
+    </div>
+    <select id="citis" onchange="handelChangeLocation(event)">
+        <option value=""> Change the city</option>
+    </select>
+    <div>
+    </div>
+    </nav>
+    <nav style="display: flex;align-items: center;justify-content: start;">
+        <span class="material-symbols-outlined">
+            home
+        </span>
+        Home >  
+        <span class="city-name-class"></span>
+
+    </nav>
+    <div class="body">
+        <div class="main">
+            <div class="data1 section" id="data-1">
+                <div>
+                    <h3> <span class="city-name-class" style="font-size: 300%;letter-spacing: 5px;"></span> <span class="material-symbols-outlined" style="color: var(--clr3);">location_on</span></h3>
+                    <div style="font-size: 300%; font-weight: 200;" id="temperature">
+                        28'C 
+                        <span class="material-symbols-outlined" style="font-size: 100%;color: #ff7b00;">
+                            sunny
+                        </span>
+                    </div>
+                    <div>
+                        Feels like <span id="feel"></span>
+                    </div>
+                </div>
+            <div style="width: 450px;height: 250px;display: grid;grid-template-columns: 1fr 1fr;grid-template-rows: 1fr 1fr;gap: 30px;">
+                <div class="card1">
+                    <span class="material-symbols-outlined" style="color: rgb(45, 159, 123);">
+                        air
+                    </span>
+                    <div>Windspeed</div>
+                    <h6 id="wind">  15 km/h   </h6>
+                </div>
+                <div class="card1">
+                    <span class="material-symbols-outlined" style="color: rgb(102, 0, 197);">
+                        visibility
+                    </span>
+                    <div>Wind Direction</div>
+                    <h6 id="windd">  10 km   </h6>
+                </div>
+                <div class="card1">
+                    <span class="material-symbols-outlined" style="color: #00afbe;">
+                        water_do
+                    </span>
+                    <div>Humidity</div>
+                    <h6 id="vrn">  15 km/h   </h6>
+                </div>
+                <div class="card1">
+                    <span class="material-symbols-outlined" style="color: brown;">
+                        ads_click
+                    </span>
+                    <div>Air Pressure</div>
+                    <h6 id="pres">  15 km/h   </h6>
+                </div>
+            </div>
+        </div>
+            <div class="section data2" id="data-2">
+                <div style="display: flex;align-items: center;">
+                    <span class="material-symbols-outlined">
+                        nest_clock_farsight_analog
+                    </span>
+                    forcasting 
+                </div>
+
+                <canvas id="weatherChart" style="width:100%;aspect-ratio: 3/1;">
+                </canvas>
+            </div>
+        </div>
+    </div>
+    <footer style="background: var(--clr11); padding: 20px; text-align: center; color: var(--clr2); font-size: 110%; margin-top: 40px; border-top: 1px solid #ccc;">
+    &copy; All Rights Reserved &mdash; Today's Weather 2025
+    <span class="material-symbols-outlined" style="vertical-align: middle; color: var(--clr3);">
+        partly_cloudy_day
+    </span>
+    </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const cities = [
+  { name: "Amsterdam", latitude: 52.3676, longitude: 4.9041 },
+  { name: "Athens", latitude: 37.9838, longitude: 23.7275 },
+  { name: "Bangkok", latitude: 13.7563, longitude: 100.5018 },
+  { name: "Barcelona", latitude: 41.3851, longitude: 2.1734 },
+  { name: "Beijing", latitude: 39.9042, longitude: 116.4074 },
+  { name: "Berlin", latitude: 52.52437, longitude: 13.41053 },
+  { name: "Buenos Aires", latitude: -34.6037, longitude: -58.3816 },
+  { name: "Cairo", latitude: 30.0444, longitude: 31.2357 },
+  { name: "Cape Town", latitude: -33.9249, longitude: 18.4241 },
+  { name: "Chicago", latitude: 41.8781, longitude: -87.6298 },
+  { name: "Copenhagen", latitude: 55.6761, longitude: 12.5683 },
+  { name: "Delhi", latitude: 28.7041, longitude: 77.1025 },
+  { name: "Dubai", latitude: 25.276987, longitude: 55.296249 },
+  { name: "Dublin", latitude: 53.3331, longitude: -6.2489 },
+  { name: "Hong Kong", latitude: 22.3193, longitude: 114.1694 },
+  { name: "Istanbul", latitude: 41.0082, longitude: 28.9784 },
+  { name: "Jakarta", latitude: -6.2088, longitude: 106.8456 },
+  { name: "Kuala Lumpur", latitude: 3.139, longitude: 101.6869 },
+  { name: "Lisbon", latitude: 38.7169, longitude: -9.139 },
+  { name: "London", latitude: 51.5074, longitude: -0.1278 },
+  { name: "Los Angeles", latitude: 34.0522, longitude: -118.2437 },
+  { name: "Madrid", latitude: 40.4168, longitude: -3.7038 },
+  { name: "Mexico City", latitude: 19.4326, longitude: -99.1332 },
+  { name: "Milan", latitude: 45.4642, longitude: 9.19 },
+  { name: "Moscow", latitude: 55.7558, longitude: 37.6173 },
+  { name: "Mumbai", latitude: 19.076, longitude: 72.8777 },
+  { name: "New York", latitude: 40.7128, longitude: -74.006 },
+  { name: "Paris", latitude: 48.8566, longitude: 2.3522 },
+  { name: "Prague", latitude: 50.0755, longitude: 14.4378 },
+  { name: "Rio de Janeiro", latitude: -22.9068, longitude: -43.1729 },
+  { name: "Rome", latitude: 41.9028, longitude: 12.4964 },
+  { name: "San Francisco", latitude: 37.7749, longitude: -122.4194 },
+  { name: "São Paulo", latitude: -23.5505, longitude: -46.6333 },
+  { name: "Seoul", latitude: 37.5665, longitude: 126.978 },
+  { name: "Shanghai", latitude: 31.2304, longitude: 121.4737 },
+  { name: "Singapore", latitude: 1.3521, longitude: 103.8198 },
+  { name: "Stockholm", latitude: 59.3293, longitude: 18.0686 },
+  { name: "Sydney", latitude: -33.8688, longitude: 151.2093 },
+  { name: "Tokyo", latitude: 35.6895, longitude: 139.6917 },
+  { name: "Toronto", latitude: 43.65107, longitude: -79.347015 },
+  { name: "Vienna", latitude: 48.2082, longitude: 16.3738 },
+  { name: "Warsaw", latitude: 52.2297, longitude: 21.0122 },
+  { name: "Zurich", latitude: 47.3769, longitude: 8.5417 }
+];
+
+for(city of cities){
+	document.getElementById("citis").innerHTML+=`
+		<option value='${JSON.stringify({latitude:city.latitude,longitude:city.longitude,name:city.name})}'>${city.name}</option>
+	`
+}
+
+var weatherChart =null
+function handelrequest(long,lait){
+	// const url = `https://api.open-meteo.com/v1/forecast?latitude=${lait}&longitude=${long}&current_weather=true&hourly=temperature_2m,relativehumidity_2m&timezone=auto`;
+	// const url = `https://api.open-meteo.com/v1/forecast?latitude=${lait}&longitude=${long}&current_weather=true&hourly=temperature_2m,relativehumidity_2m,surface_pressure,pressure_msl&timezone=auto`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lait}&longitude=${long}&current_weather=true&hourly=temperature_2m,apparent_temperature,relativehumidity_2m,surface_pressure,pressure_msl&timezone=auto`;
+
+    fetch(url)
+	.then(response => {
+			return response.json();
+		})
+	.then(res => {
+            console.log(res);
+            let current_weather=res.current_weather;
+            for( tag of document.getElementsByClassName("city-name-class")){
+                tag.innerHTML=res.timezone
+            }
+            document.getElementById("temperature").innerHTML=`
+                ${current_weather.temperature}°C
+                ${current_weather.is_day?`
+                        <span class="material-symbols-outlined" style="font-size:150%;color: #ff7b00;">
+                             sunny
+                        </span>
+                `:`
+                        <span class="material-symbols-outlined" style="font-size:150%;color: #640078;">
+                            moon_stars
+                        </span> 
+                `}
+            `
+            document.getElementById('wind').innerHTML=`
+                    ${current_weather.windspeed} km/h
+            `
+            document.getElementById('windd').innerHTML=`
+                    ${current_weather.winddirection}
+            `
+            document.getElementById('vrn').innerHTML=`
+                    ${res.hourly.relativehumidity_2m[0]}%
+            `
+            document.getElementById("pres").innerHTML=`
+                    ${res.hourly.surface_pressure[0]} hPa
+            `
+            document.getElementById("feel").innerHTML=`
+                    ${res.hourly.apparent_temperature[0]} °C
+            `
+            
+            const labels = res.hourly.time.map(t => 
+                new Date(t).getHours() + ":00" 
+            );
+            const data = {
+                    labels: labels,
+                    datasets: [
+                        {
+                        label: "surface_pressure",
+                        data: res.hourly.surface_pressure.map(sur=>sur/100),
+                        borderColor: "green",
+                        backgroundColor: "#0046129b",
+                        fill: true,
+                        tension: 100
+                        },
+                        {
+                        label: "tempreture",
+                        data: res.hourly.temperature_2m,
+                        borderColor: "#d86800",
+                        backgroundColor: "#d8200084",
+                        fill: true,
+                        tension: 0
+                        }
+                        ,
+                        {
+                        label: "relativehumidity",
+                        data: res.hourly.relativehumidity_2m,
+                        borderColor: "#00acc7",
+                        backgroundColor: "#0f9db385",
+                        fill: true,
+                        tension: 0
+                        }
+                ]
+            };
+            const config = {
+                type: "line",
+                data: data,
+                options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                    position: "top",
+                    },
+                    title: {
+                    display: true,
+                    }
+                }
+                }
+            };
+            if (weatherChart) {
+                    weatherChart.destroy();
+                }
+            weatherChart = new Chart(document.getElementById("weatherChart"),config);
+        })
+	.catch(error => {
+			console.error("Fetch error:",error);
+	});
+}
+
+handelrequest(30,31)
+function handelChangeLocation(event) {
+	let value=JSON.parse(event.target.value)
+    handelrequest(value.longitude,value.latitude)
+}
+</script>
+</html>
